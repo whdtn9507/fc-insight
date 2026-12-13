@@ -1,0 +1,33 @@
+/*
+ * 파일명: tokens.css
+ * 역할: 전역 디자인 토큰
+ * 주요 기능: 색상, 간격, 최대 폭, Pretendard 가변 글꼴 지정
+ * 관련 파일: docs/design-system.md, assets/vendor/PretendardVariable.woff2, 모든 운영 HTML
+ * 수정 시 주의사항: 토큰 변경이 공통·페이지 스타일에 함께 적용되는지 확인합니다.
+ */
+@font-face {
+  font-family: Pretendard;
+  src: url("../vendor/PretendardVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0D1117;
+  --surface: #161B22;
+  --accent: #3DDC97;
+  --text: #F0F3F6;
+  --text-secondary: #A8B3BF;
+  --border: #30363D;
+  --official: #58A6FF;
+  --estimate: #E3B341;
+  --opinion: #C297FF;
+  --unknown: #8B949E;
+  --error: #F85149;
+  --font: Pretendard, system-ui, sans-serif;
+  --container: 1200px;
+  --gutter: 24px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+}

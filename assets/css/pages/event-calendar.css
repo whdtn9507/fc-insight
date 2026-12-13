@@ -1,0 +1,63 @@
+/*
+ * 파일명: event-calendar.css
+ * 역할: 월간 이벤트 달력의 7열 그리드와 주별 일정 표시
+ * 주요 기능: 월 탐색, 날짜 포커스, 상태 막대, 모바일 터치 영역
+ * 관련 파일: events.html, event-calendar.js, assets/css/tokens.css
+ * 수정 시 주의사항: 320px에서도 일곱 날짜 버튼이 최소 44px을 확보해야 합니다.
+ */
+.event-view { display: flex; gap: 8px; margin-block: 16px; }
+.event-view button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.event-selects > div:first-child { flex: 0 1 auto; }
+.event-calendar { margin-block: 28px; }
+.calendar-toolbar, .calendar-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.calendar-toolbar { justify-content: space-between; padding-bottom: 12px; }
+.calendar-weekdays, .calendar-week-days, .calendar-week-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.calendar-weekdays { color: var(--text-secondary); font-size: 13px; text-align: center; padding-bottom: 8px; }
+.calendar-week { border-top: 1px solid var(--border); padding-bottom: 4px; }
+.calendar-week:last-child { border-bottom: 1px solid var(--border); }
+.calendar-day {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-right-color: var(--border);
+  background: transparent;
+  cursor: pointer;
+}
+.calendar-day:last-child { border-right-color: transparent; }
+.calendar-day.outside-month { color: var(--text-secondary); }
+.calendar-day:hover, .calendar-day:focus-visible { background: var(--surface); }
+.calendar-day:focus-visible { z-index: 1; outline-offset: -2px; }
+.calendar-day[aria-pressed="true"] { border-color: var(--accent); }
+.calendar-day[aria-current="date"] .calendar-number { color: var(--accent); font-weight: 700; }
+.calendar-count { color: var(--text-secondary); font-size: 11px; }
+.calendar-week-bars { gap: 2px 0; }
+.calendar-bar {
+  overflow: hidden;
+  padding-inline: 4px;
+  border-left: 2px solid currentColor;
+  background: var(--surface);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calendar-bar.active { color: var(--accent); }
+.calendar-bar.upcoming { color: var(--official); }
+.calendar-bar.ending { color: var(--estimate); }
+.calendar-bar.ended { color: var(--text-secondary); }
+.calendar-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 12px 0 0; color: var(--text-secondary); font-size: 12px; list-style: none; }
+@media (max-width: 350px) {
+  .calendar-weekdays, .calendar-days { margin-inline: -14px; }
+}

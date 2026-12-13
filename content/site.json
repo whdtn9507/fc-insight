@@ -1,0 +1,1382 @@
+{
+  "schemaVersion": 1,
+  "example": true,
+  "patches": [
+    {
+      "id": "patch-example-01",
+      "title": "게임 플레이 개선 패치 예시",
+      "appliedAt": "2025.02.20",
+      "checkedAt": "2025.02.20 18:30 KST",
+      "revision": "REV 1.2",
+      "summary": "조작 반응과 선수 정보 표기, 시스템 안내 변경을 구조화해 보여주는 예시 패치입니다.",
+      "sourceUrl": "https://example.com/fc-insight/patch-example-01",
+      "revisions": [
+        {
+          "revision": "REV 1.2",
+          "date": "2025.02.20",
+          "note": "예시: 시스템 항목 문구 보완"
+        },
+        {
+          "revision": "REV 1.1",
+          "date": "2025.02.20",
+          "note": "예시: 선수 항목 추가"
+        },
+        {
+          "revision": "REV 1.0",
+          "date": "2025.02.19",
+          "note": "예시: 최초 등록"
+        }
+      ],
+      "items": [
+        {
+          "itemId": "p01-i01",
+          "category": "게임 플레이",
+          "name": "조작 반응 변경 예시",
+          "official": {
+            "statement": "예시 문장: 조작 입력에 대한 반응 방식이 조정되었다는 안내를 표시하는 영역입니다."
+          },
+          "before": {
+            "status": "confirmed",
+            "value": "예시 이전 설명: 기존 조작 반응 방식을 문장으로 표시합니다.",
+            "sourceUrl": "https://example.com/fc-insight/patch-example-01/before-1"
+          },
+          "after": {
+            "value": "예시 변경 설명: 조정된 조작 반응 방식을 문장으로 표시합니다.",
+            "sourceUrl": "https://example.com/fc-insight/patch-example-01"
+          },
+          "impact": {
+            "status": "estimate",
+            "text": "예시 추정: 입력 직후 반응을 체감하는 방식에 차이가 생길 수 있습니다."
+          },
+          "review": {
+            "reviewer": "MACHAW",
+            "playedAt": "2025.02.21",
+            "sampleCount": 12,
+            "text": "예시 후기: 개인 플레이 기준으로 체감 차이를 기록하는 영역입니다."
+          },
+          "sources": [
+            {
+              "label": "공식 원문 형식 예시",
+              "url": "https://example.com/fc-insight/patch-example-01"
+            }
+          ]
+        },
+        {
+          "itemId": "p01-i02",
+          "category": "선수",
+          "name": "선수 정보 표기 변경 예시",
+          "official": {
+            "statement": "예시 문장: 선수 정보 표기 방식이 변경되었다는 안내를 표시하는 영역입니다."
+          },
+          "before": {
+            "status": "unknown",
+            "value": null,
+            "sourceUrl": null
+          },
+          "after": {
+            "value": "예시 변경 설명: 변경된 선수 정보 표기 방식을 문장으로 표시합니다.",
+            "sourceUrl": "https://example.com/fc-insight/patch-example-01"
+          },
+          "impact": {
+            "status": "estimate",
+            "text": "예시 추정: 선수 비교 시 확인하는 정보 위치가 달라질 수 있습니다."
+          },
+          "review": null,
+          "sources": [
+            {
+              "label": "공식 원문 형식 예시",
+              "url": "https://example.com/fc-insight/patch-example-01"
+            }
+          ]
+        },
+        {
+          "itemId": "p01-i03",
+          "category": "시스템",
+          "name": "안내 문구 개선 예시",
+          "official": {
+            "statement": "예시 문장: 시스템 안내 문구가 개선되었다는 내용을 표시하는 영역입니다."
+          },
+          "before": {
+            "status": "confirmed",
+            "value": "예시 이전 설명: 기존 안내 문구 방식을 문장으로 표시합니다.",
+            "sourceUrl": "https://example.com/fc-insight/patch-example-01/before-3"
+          },
+          "after": {
+            "value": "예시 변경 설명: 개선된 안내 문구 방식을 문장으로 표시합니다.",
+            "sourceUrl": "https://example.com/fc-insight/patch-example-01"
+          },
+          "impact": {
+            "status": "estimate",
+            "text": "예시 추정: 이용 중 안내를 이해하는 흐름이 단순해질 수 있습니다."
+          },
+          "review": {
+            "reviewer": "MACHAW",
+            "playedAt": "2025.02.22",
+            "text": "예시 후기: 표본 수가 제공되지 않은 후기는 표본 정보를 표시하지 않습니다."
+          },
+          "sources": [
+            {
+              "label": "공식 원문 형식 예시",
+              "url": "https://example.com/fc-insight/patch-example-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patch-example-02",
+      "title": "스쿼드 관리 개선 패치 예시",
+      "appliedAt": "2025.02.13",
+      "checkedAt": "2025.02.13 12:10 KST",
+      "revision": "REV 1.0",
+      "summary": "스쿼드 편집과 선수 검색 흐름의 변경 형식을 보여주는 예시 패치입니다.",
+      "sourceUrl": "https://example.com/fc-insight/patch-example-02",
+      "revisions": [
+        {
+          "revision": "REV 1.0",
+          "date": "2025.02.13",
+          "note": "예시: 최초 등록"
+        }
+      ],
+      "items": [
+        {
+          "itemId": "p02-i01",
+          "category": "시스템",
+          "name": "스쿼드 편집 흐름 예시",
+          "official": {
+            "statement": "예시 문장: 스쿼드 편집 흐름이 변경되었다는 안내를 표시하는 영역입니다."
+          },
+          "before": {
+            "status": "confirmed",
+            "value": "예시 이전 설명: 기존 편집 흐름을 문장으로 표시합니다.",
+            "sourceUrl": "https://example.com/fc-insight/patch-example-02/before-1"
+          },
+          "after": {
+            "value": "예시 변경 설명: 변경된 편집 흐름을 문장으로 표시합니다.",
+            "sourceUrl": "https://example.com/fc-insight/patch-example-02"
+          },
+          "impact": {
+            "status": "estimate",
+            "text": "예시 추정: 스쿼드 구성 단계에서 확인 과정이 달라질 수 있습니다."
+          },
+          "review": null,
+          "sources": [
+            {
+              "label": "공식 원문 형식 예시",
+              "url": "https://example.com/fc-insight/patch-example-02"
+            }
+          ]
+        },
+        {
+          "itemId": "p02-i02",
+          "category": "선수",
+          "name": "선수 검색 조건 예시",
+          "official": {
+            "statement": "예시 문장: 선수 검색 조건이 추가되었다는 안내를 표시하는 영역입니다."
+          },
+          "before": {
+            "status": "unknown",
+            "value": null,
+            "sourceUrl": null
+          },
+          "after": {
+            "value": "예시 변경 설명: 추가된 검색 조건을 문장으로 표시합니다.",
+            "sourceUrl": "https://example.com/fc-insight/patch-example-02"
+          },
+          "impact": {
+            "status": "estimate",
+            "text": "예시 추정: 원하는 선수를 찾는 경로가 늘어날 수 있습니다."
+          },
+          "review": null,
+          "sources": [
+            {
+              "label": "공식 원문 형식 예시",
+              "url": "https://example.com/fc-insight/patch-example-02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patch-example-03",
+      "title": "경기 화면 표시 패치 예시",
+      "appliedAt": "2025.02.06",
+      "checkedAt": "2025.02.06 16:20 KST",
+      "revision": "REV 1.1",
+      "summary": "경기 화면의 정보 표시와 시각 피드백 변경 형식을 보여주는 예시 패치입니다.",
+      "sourceUrl": "https://example.com/fc-insight/patch-example-03",
+      "revisions": [
+        {
+          "revision": "REV 1.1",
+          "date": "2025.02.07",
+          "note": "예시: 항목 설명 수정"
+        },
+        {
+          "revision": "REV 1.0",
+          "date": "2025.02.06",
+          "note": "예시: 최초 등록"
+        }
+      ],
+      "items": [
+        {
+          "itemId": "p03-i01",
+          "category": "게임 플레이",
+          "name": "시각 피드백 변경 예시",
+          "official": {
+            "statement": "예시 문장: 경기 중 시각 피드백이 변경되었다는 안내를 표시하는 영역입니다."
+          },
+          "before": {
+            "status": "confirmed",
+            "value": "예시 이전 설명: 기존 시각 피드백을 문장으로 표시합니다.",
+            "sourceUrl": "https://example.com/fc-insight/patch-example-03/before-1"
+          },
+          "after": {
+            "value": "예시 변경 설명: 변경된 시각 피드백을 문장으로 표시합니다.",
+            "sourceUrl": "https://example.com/fc-insight/patch-example-03"
+          },
+          "impact": {
+            "status": "estimate",
+            "text": "예시 추정: 경기 중 상황을 인지하는 방식에 영향을 줄 수 있습니다."
+          },
+          "review": {
+            "reviewer": "MACHAW",
+            "playedAt": "2025.02.08",
+            "sampleCount": 8,
+            "text": "예시 후기: 직접 플레이한 소감을 기록하는 영역입니다."
+          },
+          "sources": [
+            {
+              "label": "공식 원문 형식 예시",
+              "url": "https://example.com/fc-insight/patch-example-03"
+            }
+          ]
+        },
+        {
+          "itemId": "p03-i02",
+          "category": "시스템",
+          "name": "정보 패널 표시 예시",
+          "official": {
+            "statement": "예시 문장: 정보 패널 표시 방식이 변경되었다는 안내를 표시하는 영역입니다."
+          },
+          "before": {
+            "status": "unknown",
+            "value": null,
+            "sourceUrl": null
+          },
+          "after": {
+            "value": "예시 변경 설명: 변경된 정보 패널 표시를 문장으로 표시합니다.",
+            "sourceUrl": "https://example.com/fc-insight/patch-example-03"
+          },
+          "impact": {
+            "status": "estimate",
+            "text": "예시 추정: 경기 정보를 확인하는 위치가 달라질 수 있습니다."
+          },
+          "review": null,
+          "sources": [
+            {
+              "label": "공식 원문 형식 예시",
+              "url": "https://example.com/fc-insight/patch-example-03"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "category": "점검",
+      "date": "2025.02.20",
+      "title": "정기 점검 및 업데이트 안내 예시",
+      "status": "unknown",
+      "summary": "정기 점검 일정과 점검 중 이용 제한을 확인하는 방법을 소개합니다.",
+      "points": [
+        {
+          "title": "점검 시간",
+          "summary": "정확한 시작·종료 시각과 이용 제한 범위는 공식 공지에서 확인합니다."
+        }
+      ],
+      "id": "notice-001",
+      "checkedAt": "2025-02-20T18:30:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/notice-001",
+      "relatedPatchId": null
+    },
+    {
+      "category": "게임소식",
+      "date": "2025.02.19",
+      "title": "주간 플레이 리포트 공개 예시",
+      "status": "estimate",
+      "summary": "주간 리포트에서 경기 기록과 주요 결과를 확인하는 흐름을 보여 줍니다.",
+      "points": [
+        {
+          "title": "리포트 확인",
+          "summary": "대상 기간과 집계 기준을 함께 확인합니다."
+        }
+      ],
+      "id": "notice-002",
+      "checkedAt": "2025-02-19T18:30:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/notice-002",
+      "relatedPatchId": null
+    },
+    {
+      "category": "공지",
+      "date": "2025.02.18",
+      "title": "운영 정책 변경 사전 안내 예시",
+      "status": "unknown",
+      "summary": "운영 정책 변경 예고에서 시행일과 변경 대상 항목을 살펴봅니다.",
+      "points": [
+        {
+          "title": "시행일",
+          "summary": "정책 시행일과 적용 대상은 공식 공지에서 확인합니다."
+        }
+      ],
+      "id": "notice-003",
+      "checkedAt": "2025-02-18T18:30:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/notice-003",
+      "relatedPatchId": null
+    },
+    {
+      "category": "이슈",
+      "date": "2025.02.17",
+      "title": "일부 콘텐츠 확인 중 안내 예시",
+      "status": "unknown",
+      "summary": "일부 콘텐츠의 이용 상태를 확인 중이라는 문구의 예시입니다.",
+      "points": [
+        {
+          "title": "후속 안내",
+          "summary": "확인 결과와 대응 일정은 후속 안내를 확인합니다."
+        }
+      ],
+      "id": "notice-004",
+      "checkedAt": "2025-02-17T18:30:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/notice-004",
+      "relatedPatchId": null
+    },
+    {
+      "category": "게임소식",
+      "date": "2025.02.14",
+      "title": "커뮤니티 소식 모아보기 예시",
+      "status": "estimate",
+      "summary": "커뮤니티 소식을 주제별로 살펴보는 예시입니다.",
+      "points": [
+        {
+          "title": "소식 분류",
+          "summary": "공식 공지와 커뮤니티 게시물을 구분해 확인합니다."
+        }
+      ],
+      "id": "notice-005",
+      "checkedAt": "2025-02-14T18:30:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/notice-005",
+      "relatedPatchId": null
+    },
+    {
+      "category": "이벤트",
+      "date": "2025.02.12",
+      "title": "주말 참여 안내 예시",
+      "summary": "참여 조건과 기간의 확인 위치를 보여 줍니다.",
+      "points": [
+        {
+          "title": "참여 기간",
+          "summary": "시작일과 종료일을 함께 확인합니다."
+        }
+      ],
+      "id": "notice-006",
+      "checkedAt": "2025-02-12T18:30:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/notice-006",
+      "relatedPatchId": null,
+      "status": "unknown"
+    }
+  ],
+  "updates": [
+    {
+      "category": "게임 플레이",
+      "date": "2025.02.20",
+      "title": "조작 반응 개선 업데이트 예시",
+      "summary": "선수 움직임과 조작 반응에 대한 변경사항을 요약합니다.",
+      "points": [
+        {
+          "title": "조작 반응",
+          "summary": "입력 후 화면에서 확인할 수 있는 반응을 항목별로 살펴봅니다."
+        }
+      ],
+      "id": "update-001",
+      "checkedAt": "2025-02-20T18:30:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/update-001",
+      "relatedPatchId": "patch-example-01",
+      "status": "unknown",
+      "appliedAt": "2025.02.21"
+    },
+    {
+      "category": "선수 데이터",
+      "date": "2025.02.18",
+      "title": "선수 정보 갱신 예시",
+      "summary": "일부 선수의 프로필과 클래스 정보를 갱신했습니다.",
+      "points": [
+        {
+          "title": "정보 항목",
+          "summary": "프로필과 클래스 표시 항목이 어디에 있는지 확인합니다."
+        }
+      ],
+      "id": "update-002",
+      "checkedAt": "2025-02-18T18:30:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/update-002",
+      "relatedPatchId": null,
+      "status": "unknown",
+      "appliedAt": "2025.02.18"
+    },
+    {
+      "category": "편의성",
+      "date": "2025.02.13",
+      "title": "스쿼드 관리 개선 예시",
+      "summary": "선수 검색과 스쿼드 편집 흐름의 변경사항을 정리합니다.",
+      "points": [
+        {
+          "title": "편집과 검색",
+          "summary": "편집 화면과 검색 조건의 변경 항목을 나눠 확인합니다."
+        }
+      ],
+      "id": "update-003",
+      "checkedAt": "2025-02-13T18:30:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/update-003",
+      "relatedPatchId": "patch-example-02",
+      "status": "unknown",
+      "appliedAt": "2025.02.13"
+    },
+    {
+      "category": "안정성",
+      "date": "2025.02.06",
+      "title": "클라이언트 안정화 예시",
+      "summary": "경기 중 발생할 수 있는 일부 문제의 개선 내용을 표시합니다.",
+      "points": [
+        {
+          "title": "적용 범위",
+          "summary": "안정화 안내에 적힌 상황과 주요 증상을 확인합니다."
+        }
+      ],
+      "id": "update-004",
+      "checkedAt": "2025-02-06T18:30:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/update-004",
+      "relatedPatchId": "patch-example-03",
+      "status": "unknown",
+      "appliedAt": "2025.02.06"
+    },
+    {
+      "category": "콘텐츠",
+      "date": "2025.01.30",
+      "title": "신규 콘텐츠 추가 예시",
+      "summary": "새롭게 추가된 콘텐츠와 참여 조건을 요약합니다.",
+      "points": [
+        {
+          "title": "콘텐츠 확인",
+          "summary": "대상 콘텐츠와 참여 조건을 함께 살펴봅니다."
+        }
+      ],
+      "id": "update-005",
+      "checkedAt": "2025-01-30T18:30:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/update-005",
+      "relatedPatchId": null,
+      "status": "unknown",
+      "appliedAt": "2025.02.03"
+    },
+    {
+      "category": "편의성",
+      "date": "2025.01.23",
+      "title": "알림 표시 변경 예시",
+      "summary": "알림이 표시되는 위치와 확인 방법을 설명합니다.",
+      "points": [
+        {
+          "title": "알림 위치",
+          "summary": "어떤 화면에서 알림을 볼 수 있는지 확인합니다."
+        }
+      ],
+      "id": "update-006",
+      "checkedAt": "2025-01-23T18:30:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/update-006",
+      "relatedPatchId": null,
+      "status": "unknown",
+      "appliedAt": null
+    }
+  ],
+  "events": [
+    {
+      "id": "event-001",
+      "title": "주말 접속 이벤트 예시",
+      "startAt": "2025-02-20T00:00:00+09:00",
+      "endAt": "2025-02-22T23:59:00+09:00",
+      "summary": "접속 기간을 표시하는 예시입니다.",
+      "checkedAt": "2025-02-18T09:00:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/event-001",
+      "category": "접속"
+    },
+    {
+      "id": "event-002",
+      "title": "신규 클래스 사전등록 예시",
+      "startAt": "2025-02-20T00:00:00+09:00",
+      "endAt": "2025-02-27T23:59:00+09:00",
+      "summary": "사전등록 기간을 표시하는 예시입니다.",
+      "checkedAt": "2025-02-18T09:00:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/event-002",
+      "category": "사전등록"
+    },
+    {
+      "id": "event-003",
+      "title": "스쿼드 완성 이벤트 예시",
+      "startAt": "2025-02-18T00:00:00+09:00",
+      "endAt": "2025-03-04T23:59:00+09:00",
+      "summary": "이전 이벤트 일정을 확인할 수 있는 예시입니다.",
+      "checkedAt": "2025-02-18T09:00:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/event-003",
+      "category": "미션"
+    },
+    {
+      "id": "event-004",
+      "title": "주간 미션 마감 예시",
+      "startAt": "2025-02-17T00:00:00+09:00",
+      "endAt": "2025-02-20T23:59:00+09:00",
+      "summary": "이벤트 마감 시각을 표시하는 예시입니다.",
+      "checkedAt": "2025-02-18T09:00:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/event-004",
+      "category": "미션"
+    },
+    {
+      "id": "event-005",
+      "title": "12월 접속 미션 예시",
+      "startAt": "2026-12-10T00:00:00+09:00",
+      "endAt": "2026-12-14T23:59:00+09:00",
+      "summary": "마감일과 종료 시각을 확인하는 예시입니다.",
+      "checkedAt": "2026-12-14T00:00:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/event-005",
+      "category": "접속"
+    },
+    {
+      "id": "event-006",
+      "title": "연말 스쿼드 이벤트 예시",
+      "startAt": "2026-12-24T00:00:00+09:00",
+      "endAt": "2026-12-31T23:59:00+09:00",
+      "summary": "시작 예정 상태를 확인하는 예시입니다.",
+      "checkedAt": "2026-12-14T00:00:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/event-006",
+      "category": "미션"
+    },
+    {
+      "id": "event-007",
+      "title": "상시 참여 안내 예시",
+      "startAt": "2026-12-01T00:00:00+09:00",
+      "endAt": null,
+      "summary": "종료일이 정해지지 않은 이벤트를 표시합니다.",
+      "checkedAt": "2026-12-14T00:00:00+09:00",
+      "sourceUrl": "https://example.com/fc-insight/event-007",
+      "category": "상시"
+    }
+  ],
+  "classes": [
+    {
+      "code": "EX24A",
+      "name": "레거시 일레븐",
+      "imageUrl": null,
+      "firstSeenAt": "2026-12-08T10:00:00+09:00",
+      "englishName": "LEGACY XI"
+    },
+    {
+      "code": "EX24B",
+      "name": "라이징 스타",
+      "imageUrl": null,
+      "firstSeenAt": "2026-12-02T15:30:00+09:00",
+      "englishName": "RISING STAR"
+    },
+    {
+      "code": "EX24C",
+      "name": "클럽 히어로즈",
+      "imageUrl": null,
+      "firstSeenAt": "2026-10-18T12:00:00+09:00",
+      "englishName": "CLUB HEROES"
+    },
+    {
+      "code": "EX24D",
+      "name": "베스트 모먼트",
+      "imageUrl": null,
+      "firstSeenAt": "2026-08-21T09:00:00+09:00",
+      "englishName": "BEST MOMENT"
+    },
+    {
+      "code": "EX24E",
+      "name": "월드 셀렉션",
+      "imageUrl": null,
+      "firstSeenAt": null
+    }
+  ],
+  "players": [
+    {
+      "spid": "EX-SPID-001-A",
+      "pid": "EX-PID-001",
+      "name": "김도윤",
+      "englishName": "Doyun Kim",
+      "classCode": "EX24A",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-001-C",
+      "pid": "EX-PID-001",
+      "name": "김도윤",
+      "englishName": "Doyun Kim",
+      "classCode": "EX24C",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-002-A",
+      "pid": "EX-PID-002",
+      "name": "이준서",
+      "englishName": "Junseo Lee",
+      "classCode": "EX24A",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-002-D",
+      "pid": "EX-PID-002",
+      "name": "이준서",
+      "englishName": "Junseo Lee",
+      "classCode": "EX24D",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-003-A",
+      "pid": "EX-PID-003",
+      "name": "박시우",
+      "englishName": "Siwoo Park",
+      "classCode": "EX24A",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-003-E",
+      "pid": "EX-PID-003",
+      "name": "박시우",
+      "englishName": "Siwoo Park",
+      "classCode": "EX24E",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-004-A",
+      "pid": "EX-PID-004",
+      "name": "최현우",
+      "englishName": "Hyunwoo Choi",
+      "classCode": "EX24A",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-005-A",
+      "pid": "EX-PID-005",
+      "name": "정하민",
+      "englishName": "Hamin Jeong",
+      "classCode": "EX24A",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-006-B",
+      "pid": "EX-PID-006",
+      "name": "윤재원",
+      "englishName": "Jaewon Yoon",
+      "classCode": "EX24B",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-006-C",
+      "pid": "EX-PID-006",
+      "name": "윤재원",
+      "englishName": "Jaewon Yoon",
+      "classCode": "EX24C",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-007-B",
+      "pid": "EX-PID-007",
+      "name": "한지호",
+      "englishName": "Jiho Han",
+      "classCode": "EX24B",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-008-B",
+      "pid": "EX-PID-008",
+      "name": "오민재",
+      "englishName": "Minjae Oh",
+      "classCode": "EX24B",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-009-B",
+      "pid": "EX-PID-009",
+      "name": "서태윤",
+      "englishName": "Taeyoon Seo",
+      "classCode": "EX24B",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-010-B",
+      "pid": "EX-PID-010",
+      "name": "임건우",
+      "englishName": "Geonwoo Lim",
+      "classCode": "EX24B",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-011-C",
+      "pid": "EX-PID-011",
+      "name": "조유찬",
+      "englishName": "Yuchan Jo",
+      "classCode": "EX24C",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-012-C",
+      "pid": "EX-PID-012",
+      "name": "강선우",
+      "englishName": "Sunwoo Kang",
+      "classCode": "EX24C",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-013-C",
+      "pid": "EX-PID-013",
+      "name": "문승현",
+      "englishName": "Seunghyun Moon",
+      "classCode": "EX24C",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-014-D",
+      "pid": "EX-PID-014",
+      "name": "백지훈",
+      "englishName": "Jihun Baek",
+      "classCode": "EX24D",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-015-D",
+      "pid": "EX-PID-015",
+      "name": "노진우",
+      "englishName": "Jinwoo Noh",
+      "classCode": "EX24D",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-016-D",
+      "pid": "EX-PID-016",
+      "name": "배도현",
+      "englishName": "Dohyun Bae",
+      "classCode": "EX24D",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-017-D",
+      "pid": "EX-PID-017",
+      "name": "신우진",
+      "englishName": "Woojin Shin",
+      "classCode": "EX24D",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-018-E",
+      "pid": "EX-PID-018",
+      "name": "장민호",
+      "englishName": "Minho Jang",
+      "classCode": "EX24E",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-019-E",
+      "pid": "EX-PID-019",
+      "name": "유성민",
+      "englishName": "Seongmin Yoo",
+      "classCode": "EX24E",
+      "imageUrl": null
+    },
+    {
+      "spid": "EX-SPID-020-E",
+      "pid": "EX-PID-020",
+      "name": "권태호",
+      "englishName": "Taeho Kwon",
+      "classCode": "EX24E",
+      "imageUrl": null
+    }
+  ],
+  "owners": [
+    {
+      "ownerKey": "demo-machaw",
+      "nickname": "MACHAW",
+      "level": 87,
+      "maxDivision": "챌린저 2부 예시",
+      "achievedAt": "2026-11-28T21:10:00+09:00",
+      "fetchedAt": "2026-12-13T21:10:00+09:00",
+      "registered": true,
+      "consented": true
+    },
+    {
+      "ownerKey": "demo-seoul-tactician",
+      "nickname": "서울전술가",
+      "level": 64,
+      "maxDivision": "월드 클래스 1부 예시",
+      "achievedAt": "2026-11-15T19:30:00+09:00",
+      "fetchedAt": "2026-12-13T17:50:00+09:00",
+      "registered": true,
+      "consented": true
+    },
+    {
+      "ownerKey": "demo-busan-builder",
+      "nickname": "부산빌더",
+      "level": 52,
+      "maxDivision": "프로 1부 예시",
+      "achievedAt": "2026-10-30T16:00:00+09:00",
+      "fetchedAt": "2026-12-12T22:40:00+09:00",
+      "registered": true,
+      "consented": true
+    }
+  ],
+  "matches": [
+    {
+      "key": "match-demo-001",
+      "ownerKey": "demo-machaw",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-13T21:10:00+09:00",
+      "result": "win",
+      "goals": 3,
+      "conceded": 1,
+      "rating": 8.2,
+      "controller": "게임패드",
+      "endType": "정상 종료",
+      "possession": 55,
+      "totalShots": 10,
+      "effectiveShots": 6,
+      "passAttempts": 120,
+      "successfulPasses": 105,
+      "opponentStats": {
+        "goals": 1,
+        "possession": 45,
+        "totalShots": 7,
+        "effectiveShots": 3,
+        "passAttempts": 98,
+        "successfulPasses": 78
+      }
+    },
+    {
+      "key": "match-demo-002",
+      "ownerKey": "demo-machaw",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-13T19:35:00+09:00",
+      "result": "draw",
+      "goals": 2,
+      "conceded": 2,
+      "rating": 7.1,
+      "controller": "게임패드",
+      "endType": "정상 종료",
+      "possession": 49,
+      "totalShots": 8,
+      "effectiveShots": 4,
+      "passAttempts": 110,
+      "successfulPasses": 91,
+      "opponentStats": {
+        "goals": 2,
+        "possession": 51,
+        "totalShots": 9,
+        "effectiveShots": 5,
+        "passAttempts": 115,
+        "successfulPasses": 96
+      }
+    },
+    {
+      "key": "match-demo-003",
+      "ownerKey": "demo-machaw",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-12T22:05:00+09:00",
+      "result": "loss",
+      "goals": 0,
+      "conceded": 1,
+      "rating": 6.4,
+      "controller": "키보드",
+      "endType": "정상 종료",
+      "possession": 47,
+      "totalShots": 6,
+      "effectiveShots": 2,
+      "passAttempts": 102,
+      "successfulPasses": 80,
+      "opponentStats": {
+        "goals": 1,
+        "possession": 53,
+        "totalShots": 8,
+        "effectiveShots": 4,
+        "passAttempts": 108,
+        "successfulPasses": 89
+      }
+    },
+    {
+      "key": "match-demo-004",
+      "ownerKey": "demo-machaw",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-12T20:20:00+09:00",
+      "result": "win",
+      "goals": 2,
+      "conceded": 0,
+      "rating": null,
+      "controller": "게임패드",
+      "endType": "상대 종료",
+      "possession": 58,
+      "totalShots": 7,
+      "effectiveShots": 4,
+      "passAttempts": 76,
+      "successfulPasses": 68,
+      "opponentStats": null
+    },
+    {
+      "key": "match-demo-005",
+      "ownerKey": "demo-machaw",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-11T23:40:00+09:00",
+      "result": "win",
+      "goals": 4,
+      "conceded": 2,
+      "rating": 8.7,
+      "controller": "게임패드",
+      "endType": "정상 종료",
+      "possession": 57,
+      "totalShots": 12,
+      "effectiveShots": 8,
+      "passAttempts": 128,
+      "successfulPasses": 111,
+      "opponentStats": {
+        "goals": 2,
+        "possession": 43,
+        "totalShots": 8,
+        "effectiveShots": 4,
+        "passAttempts": 91,
+        "successfulPasses": 70
+      }
+    },
+    {
+      "key": "match-demo-006",
+      "ownerKey": "demo-machaw",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-11T18:15:00+09:00",
+      "result": "loss",
+      "goals": 1,
+      "conceded": 3,
+      "rating": 6.1,
+      "controller": "키보드",
+      "endType": "정상 종료",
+      "possession": 44,
+      "totalShots": 7,
+      "effectiveShots": 3,
+      "passAttempts": 96,
+      "successfulPasses": 72,
+      "opponentStats": {
+        "goals": 3,
+        "possession": 56,
+        "totalShots": 11,
+        "effectiveShots": 7,
+        "passAttempts": 121,
+        "successfulPasses": 101
+      }
+    },
+    {
+      "key": "match-demo-007",
+      "ownerKey": "demo-machaw",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-10T21:30:00+09:00",
+      "result": "draw",
+      "goals": 1,
+      "conceded": 1,
+      "rating": null,
+      "controller": "게임패드",
+      "endType": "정상 종료",
+      "possession": null,
+      "totalShots": 9,
+      "effectiveShots": 4,
+      "passAttempts": 118,
+      "successfulPasses": 99,
+      "opponentStats": {
+        "goals": 1,
+        "possession": null,
+        "totalShots": 8,
+        "effectiveShots": 4,
+        "passAttempts": 112,
+        "successfulPasses": 93
+      }
+    },
+    {
+      "key": "match-demo-008",
+      "ownerKey": "demo-machaw",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-10T19:00:00+09:00",
+      "result": "win",
+      "goals": 1,
+      "conceded": 0,
+      "rating": 7.8,
+      "controller": "게임패드",
+      "endType": "정상 종료",
+      "possession": 52,
+      "totalShots": 8,
+      "effectiveShots": 4,
+      "passAttempts": 116,
+      "successfulPasses": 100,
+      "opponentStats": {
+        "goals": 0,
+        "possession": 48,
+        "totalShots": 5,
+        "effectiveShots": 2,
+        "passAttempts": 105,
+        "successfulPasses": 84
+      }
+    },
+    {
+      "key": "match-demo-009",
+      "ownerKey": "demo-machaw",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-09T22:10:00+09:00",
+      "result": "loss",
+      "goals": 2,
+      "conceded": 4,
+      "rating": 6.6,
+      "controller": "키보드",
+      "endType": "정상 종료",
+      "possession": 46,
+      "totalShots": 9,
+      "effectiveShots": 5,
+      "passAttempts": 104,
+      "successfulPasses": 82,
+      "opponentStats": {
+        "goals": 4,
+        "possession": 54,
+        "totalShots": 13,
+        "effectiveShots": 8,
+        "passAttempts": 119,
+        "successfulPasses": 98
+      }
+    },
+    {
+      "key": "match-demo-010",
+      "ownerKey": "demo-machaw",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-09T20:05:00+09:00",
+      "result": "win",
+      "goals": 3,
+      "conceded": 2,
+      "rating": null,
+      "controller": "게임패드",
+      "endType": "네트워크 종료",
+      "possession": null,
+      "totalShots": null,
+      "effectiveShots": null,
+      "passAttempts": null,
+      "successfulPasses": null,
+      "opponentStats": null
+    },
+    {
+      "key": "match-demo-011",
+      "ownerKey": "demo-machaw",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-08T21:45:00+09:00",
+      "result": "draw",
+      "goals": 0,
+      "conceded": 0,
+      "rating": 7.0,
+      "controller": "게임패드",
+      "endType": "정상 종료",
+      "possession": 50,
+      "totalShots": null,
+      "effectiveShots": null,
+      "passAttempts": 0,
+      "successfulPasses": 0,
+      "opponentStats": {
+        "goals": 0,
+        "possession": 50,
+        "totalShots": null,
+        "effectiveShots": null,
+        "passAttempts": 0,
+        "successfulPasses": 0
+      }
+    },
+    {
+      "key": "match-demo-012",
+      "ownerKey": "demo-machaw",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-08T18:25:00+09:00",
+      "result": "win",
+      "goals": 2,
+      "conceded": 1,
+      "rating": 8.0,
+      "controller": "게임패드",
+      "endType": "정상 종료",
+      "possession": 54,
+      "totalShots": 9,
+      "effectiveShots": 5,
+      "passAttempts": 122,
+      "successfulPasses": 106,
+      "opponentStats": {
+        "goals": 1,
+        "possession": 46,
+        "totalShots": 7,
+        "effectiveShots": 3,
+        "passAttempts": 99,
+        "successfulPasses": 80
+      }
+    },
+    {
+      "key": "match-demo-013",
+      "ownerKey": "demo-machaw",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-07T20:15:00+09:00",
+      "result": "loss",
+      "goals": 0,
+      "conceded": 2,
+      "rating": 6.2,
+      "controller": "키보드",
+      "endType": "정상 종료",
+      "possession": 42,
+      "totalShots": 5,
+      "effectiveShots": 1,
+      "passAttempts": 90,
+      "successfulPasses": 67,
+      "opponentStats": {
+        "goals": 2,
+        "possession": 58,
+        "totalShots": 10,
+        "effectiveShots": 6,
+        "passAttempts": 126,
+        "successfulPasses": 108
+      }
+    },
+    {
+      "key": "match-demo-014",
+      "ownerKey": "demo-machaw",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-07T17:50:00+09:00",
+      "result": "win",
+      "goals": 1,
+      "conceded": 0,
+      "rating": null,
+      "controller": null,
+      "endType": "정상 종료",
+      "possession": null,
+      "totalShots": null,
+      "effectiveShots": null,
+      "passAttempts": null,
+      "successfulPasses": null,
+      "opponentStats": null
+    },
+    {
+      "key": "match-demo-015",
+      "ownerKey": "demo-machaw",
+      "matchType": "친선 경기",
+      "playedAt": "2026-12-06T21:00:00+09:00",
+      "result": "win",
+      "goals": 2,
+      "conceded": 1,
+      "rating": 7.6,
+      "controller": "게임패드",
+      "endType": "정상 종료",
+      "possession": 53,
+      "totalShots": 8,
+      "effectiveShots": 4,
+      "passAttempts": 108,
+      "successfulPasses": 92,
+      "opponentStats": {
+        "goals": 1,
+        "possession": 47,
+        "totalShots": 7,
+        "effectiveShots": 3,
+        "passAttempts": 101,
+        "successfulPasses": 83
+      }
+    },
+    {
+      "key": "match-demo-016",
+      "ownerKey": "demo-machaw",
+      "matchType": "친선 경기",
+      "playedAt": "2026-12-05T20:10:00+09:00",
+      "result": "draw",
+      "goals": 1,
+      "conceded": 1,
+      "rating": null,
+      "controller": "키보드",
+      "endType": "정상 종료",
+      "possession": 50,
+      "totalShots": 6,
+      "effectiveShots": 3,
+      "passAttempts": 100,
+      "successfulPasses": 80,
+      "opponentStats": {
+        "goals": 1,
+        "possession": 50,
+        "totalShots": 6,
+        "effectiveShots": 3,
+        "passAttempts": 100,
+        "successfulPasses": 80
+      }
+    },
+    {
+      "key": "match-demo-017",
+      "ownerKey": "demo-machaw",
+      "matchType": "친선 경기",
+      "playedAt": "2026-12-04T19:30:00+09:00",
+      "result": "loss",
+      "goals": null,
+      "conceded": null,
+      "rating": null,
+      "controller": null,
+      "endType": "비정상 종료",
+      "possession": null,
+      "totalShots": null,
+      "effectiveShots": null,
+      "passAttempts": null,
+      "successfulPasses": null,
+      "opponentStats": null
+    },
+    {
+      "key": "match-seoul-001",
+      "ownerKey": "demo-seoul-tactician",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-13T16:20:00+09:00",
+      "result": "win",
+      "goals": 2,
+      "conceded": 0,
+      "rating": 8.1,
+      "controller": "키보드",
+      "endType": "정상 종료",
+      "possession": 56,
+      "totalShots": 9,
+      "effectiveShots": 5,
+      "passAttempts": 119,
+      "successfulPasses": 101,
+      "opponentStats": {
+        "goals": 0,
+        "possession": 44,
+        "totalShots": 5,
+        "effectiveShots": 2,
+        "passAttempts": 92,
+        "successfulPasses": 71
+      }
+    },
+    {
+      "key": "match-seoul-002",
+      "ownerKey": "demo-seoul-tactician",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-12T18:40:00+09:00",
+      "result": "loss",
+      "goals": 1,
+      "conceded": 2,
+      "rating": 6.8,
+      "controller": "키보드",
+      "endType": "정상 종료",
+      "possession": 48,
+      "totalShots": 7,
+      "effectiveShots": 3,
+      "passAttempts": 103,
+      "successfulPasses": 84,
+      "opponentStats": {
+        "goals": 2,
+        "possession": 52,
+        "totalShots": 8,
+        "effectiveShots": 4,
+        "passAttempts": 111,
+        "successfulPasses": 93
+      }
+    },
+    {
+      "key": "match-seoul-003",
+      "ownerKey": "demo-seoul-tactician",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-11T17:30:00+09:00",
+      "result": "draw",
+      "goals": 0,
+      "conceded": 0,
+      "rating": 7.2,
+      "controller": "키보드",
+      "endType": "정상 종료",
+      "possession": 51,
+      "totalShots": 6,
+      "effectiveShots": 2,
+      "passAttempts": 112,
+      "successfulPasses": 95,
+      "opponentStats": {
+        "goals": 0,
+        "possession": 49,
+        "totalShots": 6,
+        "effectiveShots": 2,
+        "passAttempts": 108,
+        "successfulPasses": 90
+      }
+    },
+    {
+      "key": "match-seoul-004",
+      "ownerKey": "demo-seoul-tactician",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-10T15:25:00+09:00",
+      "result": "win",
+      "goals": 3,
+      "conceded": 1,
+      "rating": 8.4,
+      "controller": "게임패드",
+      "endType": "정상 종료",
+      "possession": 54,
+      "totalShots": 11,
+      "effectiveShots": 7,
+      "passAttempts": 124,
+      "successfulPasses": 109,
+      "opponentStats": {
+        "goals": 1,
+        "possession": 46,
+        "totalShots": 7,
+        "effectiveShots": 3,
+        "passAttempts": 99,
+        "successfulPasses": 79
+      }
+    },
+    {
+      "key": "match-busan-001",
+      "ownerKey": "demo-busan-builder",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-12T14:10:00+09:00",
+      "result": "loss",
+      "goals": 0,
+      "conceded": 1,
+      "rating": null,
+      "controller": "키보드",
+      "endType": "정상 종료",
+      "possession": 45,
+      "totalShots": 5,
+      "effectiveShots": 1,
+      "passAttempts": 94,
+      "successfulPasses": 72,
+      "opponentStats": {
+        "goals": 1,
+        "possession": 55,
+        "totalShots": 9,
+        "effectiveShots": 4,
+        "passAttempts": 117,
+        "successfulPasses": 99
+      }
+    },
+    {
+      "key": "match-busan-002",
+      "ownerKey": "demo-busan-builder",
+      "matchType": "공식 경기",
+      "playedAt": "2026-12-10T13:00:00+09:00",
+      "result": "win",
+      "goals": 2,
+      "conceded": 1,
+      "rating": 7.5,
+      "controller": "게임패드",
+      "endType": "정상 종료",
+      "possession": 51,
+      "totalShots": 8,
+      "effectiveShots": 4,
+      "passAttempts": 106,
+      "successfulPasses": 88,
+      "opponentStats": {
+        "goals": 1,
+        "possession": 49,
+        "totalShots": 7,
+        "effectiveShots": 3,
+        "passAttempts": 101,
+        "successfulPasses": 82
+      }
+    }
+  ]
+}

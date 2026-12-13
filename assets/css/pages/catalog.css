@@ -1,0 +1,53 @@
+/*
+ * 파일명: catalog.css
+ * 역할: 선수·클래스 시안의 카드, 목록, 상세 레이아웃
+ * 주요 기능: 반응형 그리드, 편집형 목록, 중립 이미지, 페이지 탐색
+ * 관련 파일: players.html, player.html, classes.html, class.html, catalog-view.js
+ * 수정 시 주의사항: 공통 토큰과 44px 링크·조작 영역을 유지합니다.
+ */
+.catalog-section { padding-top: 36px; }
+.catalog-hint, .catalog-muted { color: var(--text-secondary); font-size: 13px; }
+.catalog-hint { margin-top: 6px; }
+.catalog-result-bar, .catalog-view, .catalog-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.catalog-result-bar { justify-content: space-between; margin-block: 16px; color: var(--text-secondary); font-size: 14px; }
+.catalog-view button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.catalog-pagination { justify-content: center; margin-top: 24px; }
+.catalog-link { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.catalog-link:hover { color: var(--accent); }
+.player-results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.catalog-player { border: 1px solid var(--border); }
+.catalog-player-copy { min-width: 0; padding: 12px 16px; }
+.catalog-player-copy h3 { font-size: 17px; }
+.catalog-player-copy > .info-label { margin-bottom: 4px; }
+.catalog-media { position: relative; height: 172px; overflow: hidden; background: var(--surface); }
+.catalog-picture { display: block; width: 100%; height: 100%; object-fit: contain; }
+.catalog-silhouette { position: absolute; inset: 0; }
+.catalog-silhouette span, .catalog-silhouette i { position: absolute; left: 50%; transform: translateX(-50%); }
+.catalog-silhouette span { top: 16%; width: 27%; max-width: 70px; aspect-ratio: 1; border-radius: 50%; background: var(--border); }
+.catalog-silhouette i { bottom: 0; width: 62%; max-width: 160px; height: 47%; border-radius: 48% 48% 0 0; background: var(--border); }
+.player-results[data-view="list"] { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 2px solid var(--text); }
+.player-results[data-view="list"] .catalog-player, .catalog-class-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; border: 0; border-bottom: 1px solid var(--border); }
+.player-results[data-view="list"] .catalog-media, .catalog-class-row .catalog-media { height: 76px; margin-block: 8px; }
+.catalog-detail-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: end; gap: 32px; padding-block: 28px; border-bottom: 1px solid var(--border); }
+.catalog-hero-image .catalog-media { height: clamp(180px, 29vw, 300px); }
+.catalog-detail-copy h1 { margin-top: 8px; font-size: clamp(30px, 5vw, 48px); }
+.catalog-detail-copy .mock-data-line { margin: 0 0 12px; }
+.catalog-facts { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 16px; }
+.catalog-facts dt { color: var(--text-secondary); font-size: 13px; }
+.catalog-facts dd { margin: 0; }
+.catalog-return, #catalog-fallback { margin-top: 24px; }
+.catalog-variants { margin: 12px 0 0; padding: 0; list-style: none; }
+.catalog-variants li { display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; border-bottom: 1px solid var(--border); }
+.news-filters .catalog-checkbox { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; align-self: end; }
+.catalog-checkbox input[type="checkbox"] { width: 18px; min-height: 18px; accent-color: var(--accent); }
+.class-placeholder .catalog-media { width: 100%; height: 100%; }
+@media (max-width: 1023px) {
+  .player-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .player-results { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .catalog-media { height: 128px; }
+  .catalog-detail-head { grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+  .catalog-hero-image { max-width: 340px; }
+  .catalog-player-copy { padding-inline: 10px; }
+}

@@ -1,0 +1,60 @@
+/*
+ * 파일명: components.css
+ * 역할: 공통 UI 스타일
+ * 주요 기능: 버튼, 라벨, 검색 필터, 출처 펼침, 상태 표시
+ * 관련 파일: assets/js/content.js, 운영 HTML
+ * 수정 시 주의사항: 공용 선택자 변경은 목록과 상세 화면을 함께 검증합니다.
+ */
+.info-label { align-items: center; border: 1px solid currentColor; border-radius: 999px; display: inline-flex; font-size: 12px; font-weight: 600; gap: 6px; height: 26px; padding: 0 9px; white-space: nowrap; }
+.label-symbol { font-size: 8px; }.label-official { color: var(--official); }.label-estimate { color: var(--estimate); }.label-opinion { color: var(--opinion); }.label-unknown { color: var(--unknown); }.label-new { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+.button { align-items: center; border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer; display: inline-flex; font-size: 14px; font-weight: 600; gap: 10px; height: 44px; justify-content: center; padding: 0 18px; }
+.button-primary { background: var(--accent); color: var(--bg); }.button-primary:hover { background: #55e2a5; }.button-secondary { background: transparent; border-color: var(--border); color: var(--text); }.button-secondary:hover { background: var(--surface); border-color: var(--text-secondary); }.button-text { color: var(--text); padding-left: 4px; padding-right: 4px; }.button-text:hover { color: var(--accent); }.button:disabled { cursor: not-allowed; opacity: .38; }
+.filter-tabs { border-bottom: 1px solid var(--border); display: flex; gap: 28px; overflow-x: auto; }
+.filter-tabs button { background: transparent; border: 0; color: var(--text-secondary); cursor: pointer; font-size: 14px; font-weight: 600; height: 48px; padding: 0; position: relative; white-space: nowrap; }
+.filter-tabs button::after { background: var(--accent); bottom: -1px; content: ""; height: 2px; left: 0; position: absolute; transform: scaleX(0); width: 100%; }
+.filter-tabs button.is-active { color: var(--text); }.filter-tabs button.is-active::after { transform: scaleX(1); }
+.event-list { margin-top: 24px; }.event-row { align-items: center; border-bottom: 1px solid var(--border); display: grid; gap: 20px; grid-template-columns: 72px 1fr auto; padding: 20px 0; }
+.dday { color: var(--accent); font-family: ui-monospace, monospace; font-size: 14px; font-weight: 700; }.event-row h4 { margin: 0; }.event-row p { align-items: center; color: var(--text-secondary); display: flex; font-size: 12px; gap: 6px; margin: 4px 0 0; }.event-status { border: 1px solid var(--border); border-radius: 999px; color: var(--text-secondary); font-size: 12px; padding: 5px 10px; }
+.news-center { margin: 0 auto; max-width: calc(var(--container) + 2 * var(--gutter)); min-height: 70vh; padding: 0 var(--gutter) 96px; }
+.news-breadcrumb { align-items: center; color: var(--text-secondary); display: flex; flex-wrap: wrap; font-size: 12px; gap: 8px; min-height: 52px; }
+.news-breadcrumb a { color: var(--text-secondary); min-height: 44px; padding: 12px 0; text-decoration: none; }
+.news-breadcrumb a:hover { color: var(--text); }
+.news-breadcrumb span[aria-current="page"] { color: var(--text); max-width: min(560px, 70vw); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.news-page-head { border-bottom: 1px solid var(--border); padding: 32px 0 48px; }
+.news-eyebrow { color: var(--accent) !important; font-size: 12px !important; font-weight: 700; letter-spacing: .12em; margin-bottom: 14px !important; }
+.news-page-head h1 { font-size: 48px; letter-spacing: -.05em; line-height: 1.15; margin: 0; }
+.news-page-head > p { color: var(--text-secondary); font-size: 16px; margin: 12px 0 0; }
+.mock-data-line { align-items: center; display: flex; gap: 10px; margin-top: 28px; }
+.mock-data-line > span:last-child { color: var(--text-secondary); font-size: 12px; }
+.result-line { align-items: center; display: flex; justify-content: space-between; padding-top: 20px; }
+.result-line p { color: var(--text-secondary); font-size: 13px; margin: 0; }
+.result-line strong { color: var(--text); }
+.category-tag { border-left: 2px solid var(--official); color: var(--official); font-size: 12px; font-weight: 600; padding-left: 8px; }
+.category-tag.tag-update { border-color: var(--accent); color: var(--accent); }
+.patch-facts { border-top: 2px solid var(--text); margin: 0; }
+.patch-facts > div { align-items: baseline; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; padding: 14px 4px; }
+.patch-facts dt { color: var(--text-secondary); font-size: 12px; }
+.patch-facts dd { font-size: 16px; font-weight: 600; margin: 0; }
+.button { text-decoration: none; }
+.source-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--official); font-size: 13px; text-underline-offset: 3px; }
+.source-link:hover { color: var(--accent); }
+.source-example { max-width: 100%; }
+.source-example summary { cursor: pointer; gap: 8px; }
+.source-example summary::-webkit-details-marker { display: none; }
+.source-example summary::after { content: "↓" / ""; }
+.source-example[open] > summary::after { content: "↑" / ""; }
+.source-example code { display: block; padding: 6px 0; color: var(--text-secondary); overflow-wrap: anywhere; }
+.status-state { display: grid; justify-items: start; gap: 8px; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.status-state p { color: var(--text-secondary); }
+.load-state { margin-block: 24px; }
+.state-icon { font-size: 20px; line-height: 1; }
+.state-stale { color: var(--estimate); }
+.state-error, .state-expired { color: var(--error); }
+.filter-tabs { flex-wrap: wrap; gap: 8px 24px; overflow: visible; }
+.filter-tabs button { min-width: 44px; padding-inline: 4px; }
+.filter-tabs button[aria-pressed="true"] { color: var(--text); }
+.filter-tabs button[aria-pressed="true"]::after { transform: scaleX(1); }
+@media (max-width: 600px) {
+  .news-page-head h1 { font-size: 34px; }
+}

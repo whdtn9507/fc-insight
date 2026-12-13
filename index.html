@@ -1,0 +1,195 @@
+<!doctype html>
+<!--
+  파일명: index.html
+  역할: 대시보드 화면
+  주요 기능: 대표 패치와 소식·이벤트·클래스 및 데이터 상태 시연
+  관련 파일: assets/js/pages/dashboard.js, assets/css/pages/dashboard.css, content/site.json
+  수정 시 주의사항: 섹션 ID와 모바일 배치 순서, 예시 데이터 표시를 확인합니다.
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>대시보드 | FC INSIGHT</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/dashboard.css">
+  <link rel="stylesheet" href="assets/css/pages/catalog.css">
+  <script defer src="assets/vendor/jquery-3.7.1.min.js"></script>
+  <script defer src="assets/js/content.js" data-content="data/v1/site.json"></script>
+  <script defer src="assets/js/event-status.js"></script>
+  <script defer src="assets/js/catalog.js"></script>
+  <script defer src="assets/js/catalog-view.js"></script>
+  <script defer src="assets/js/pages/dashboard.js"></script>
+  <script defer src="assets/js/site.js"></script>
+</head>
+<body>
+  <!-- shared:header -->
+  <!--
+    파일명: header.html
+    역할: 운영 페이지의 공통 헤더 원본
+    주요 기능: 본문 바로가기, GNB, 모바일 메뉴
+    관련 파일: collector/layout.py, config/pages.json, assets/js/site.js
+    수정 시 주의사항: 치환 변수와 메뉴 ID를 유지하고 레이아웃을 동기화합니다.
+  -->
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="global-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="FC INSIGHT 홈"><span class="brand-mark">FC</span>INSIGHT</a>
+      <nav class="desktop-nav" aria-label="주 메뉴">
+        <a href="index.html" aria-current="page">대시보드</a>
+        <a href="notices.html">소식</a>
+        <a href="patches.html">패치</a>
+        <a href="events.html">이벤트</a>
+        <a href="players.html">선수</a>
+        <a href="owners.html">구단주</a>
+        <a href="broadcast/index.html">방송</a>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-button menu-button" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <dialog class="mobile-drawer" id="mobile-menu" aria-label="모바일 메뉴">
+    <div class="drawer-head">
+      <span class="brand"><span class="brand-mark">FC</span>INSIGHT</span>
+      <button type="button" class="icon-button" aria-label="메뉴 닫기" autofocus><span aria-hidden="true">×</span></button>
+    </div>
+    <nav aria-label="모바일 주 메뉴">
+        <a href="index.html" aria-current="page"><span aria-hidden="true">01</span>대시보드<span aria-hidden="true">→</span></a>
+        <a href="notices.html"><span aria-hidden="true">02</span>소식<span aria-hidden="true">→</span></a>
+        <a href="patches.html"><span aria-hidden="true">03</span>패치<span aria-hidden="true">→</span></a>
+        <a href="events.html"><span aria-hidden="true">04</span>이벤트<span aria-hidden="true">→</span></a>
+        <a href="players.html"><span aria-hidden="true">05</span>선수<span aria-hidden="true">→</span></a>
+        <a href="owners.html"><span aria-hidden="true">06</span>구단주<span aria-hidden="true">→</span></a>
+        <a href="broadcast/index.html"><span aria-hidden="true">07</span>방송<span aria-hidden="true">→</span></a>
+    </nav>
+  </dialog>
+  <!-- /shared:header -->
+  <main id="main" tabindex="-1">
+    <section class="dashboard-intro" aria-labelledby="dashboard-title">
+      <div class="intro-layout">
+        <div>
+          <p class="kicker">FC ONLINE UPDATE CENTER</p>
+          <h1 id="dashboard-title">경기의 변화를 읽다.</h1>
+          <p class="intro-support">FC온라인의 업데이트와 주요 변경사항을 한눈에 확인하세요.</p>
+        </div>
+        <div class="intro-status">
+          <span class="freshness-dot" aria-hidden="true"></span>
+          <div><strong data-private-label="비공개 로컬 미리보기">예시 데이터</strong><span class="data-timestamp" id="source-status" data-private-label="수집 상태 확인 중" data-production-label="수집 상태 확인 중">공개 데이터 준비 중</span></div>
+        </div>
+      </div>
+      <div class="sample-notice">
+        <span class="info-label label-unknown" data-private-label="비공개 미리보기" data-production-label="운영 데이터"><span class="label-symbol" aria-hidden="true">●</span>예시 데이터</span>
+        <span data-private-label="패치·소식·이벤트는 예시입니다. 클래스는 NEXON API 비공개 미리보기입니다." data-production-label="승인 범위의 NEXON API 데이터를 표시합니다.">패치, 소식, 이벤트 및 클래스는 화면 검증용 예시입니다.</span>
+      </div>
+    </section>
+    <div class="dashboard-container">
+      <div class="status-state load-state" role="status" tabindex="-1">◌ 데이터를 불러오는 중입니다.</div>
+      <noscript>예시 콘텐츠를 확인하려면 JavaScript를 활성화해 주세요.</noscript>
+      <div id="dashboard-content" hidden>
+        <section class="featured-patch" aria-labelledby="feature-title">
+          <div class="patch-feature-copy">
+            <div class="patch-feature-meta">
+              <span class="info-label label-unknown"><span class="label-symbol" aria-hidden="true">●</span>미확인</span>
+              <span id="feature-date"></span>
+            </div>
+            <p class="feature-number">LATEST PATCH</p>
+            <h2 id="feature-title"></h2>
+            <p id="feature-summary"></p>
+            <div class="patch-actions">
+              <a class="button button-primary" id="feature-detail">패치 비교 보기</a>
+            </div>
+            <a class="source-link" href="about.html#sources">공식 출처 형식 보기 →</a>
+          </div>
+          <div class="patch-key-changes">
+            <div class="key-changes-head"><span>KEY CHANGES</span><strong id="key-count"></strong></div>
+            <ol id="key-changes"></ol>
+          </div>
+        </section>
+        <div class="dashboard-section dual-feed">
+    <section class="events-column" aria-labelledby="event-title">
+      <div class="dashboard-section-title">
+        <div><span>ACTIVE EVENTS</span><h2 id="event-title">진행 중인 이벤트</h2></div>
+        <a href="events.html">전체 보기 <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="event-baseline">한국 표준시(KST) 기준 예시 일정</p>
+      <div class="dashboard-event-list" id="event-rows"></div>
+    </section>
+    <section class="notices-column" aria-labelledby="notice-title">
+      <div class="dashboard-section-title">
+        <div><span>LATEST NEWS</span><h2 id="notice-title">최근 소식</h2></div>
+        <a href="notices.html">전체 보기 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="notice-list" id="notice-rows"></div>
+    </section>
+        </div>
+    <section class="dashboard-section" aria-labelledby="update-title">
+      <div class="dashboard-section-title">
+        <div><span>RECENT UPDATES</span><h2 id="update-title">최근 업데이트</h2></div>
+        <a href="updates.html">전체 보기 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="recent-updates" id="update-rows"></div>
+    </section>
+    <section class="dashboard-section" aria-labelledby="class-title">
+      <div class="dashboard-section-title">
+        <div><span>NEW CLASSES</span><h2 id="class-title">새로운 클래스</h2></div>
+        <a href="classes.html">전체 보기 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="class-grid" id="class-rows"></div>
+    </section>
+      </div>
+      <section class="data-health" aria-labelledby="health-title">
+        <div class="health-main">
+          <span class="freshness-dot" aria-hidden="true"></span>
+          <div><span>DATA STATUS</span><h2 id="health-title">데이터 상태</h2><span class="data-timestamp" id="health-status" aria-live="polite">예시 데이터 · 수집 준비 중</span></div>
+        </div>
+        <div class="data-health-actions">
+          <a class="button button-primary" href="status.html">데이터 상태 보기</a>
+          <button class="state-toggle" type="button" aria-expanded="false" aria-controls="state-examples" hidden>상태 예시 보기 ↓</button>
+        </div>
+      </section>
+      <section class="state-sandbox" id="state-examples" aria-labelledby="state-title" hidden>
+        <div class="state-sandbox-head">
+          <h2 id="state-title">콘텐츠 상태 예시</h2>
+          <div class="state-selector" role="group" aria-label="상태 선택">
+            <button type="button" data-state="loading" aria-pressed="false">로딩</button>
+            <button type="button" data-state="empty" aria-pressed="false">빈 결과</button>
+            <button type="button" data-state="error" aria-pressed="false">오류</button>
+            <button type="button" data-state="stale" aria-pressed="true">오래됨</button>
+            <button type="button" data-state="expired" aria-pressed="false">만료</button>
+          </div>
+        </div>
+        <div class="status-state" id="state-demo" role="status"></div>
+      </section>
+    </div>
+  </main>
+  <!-- shared:footer -->
+  <!--
+    파일명: footer.html
+    역할: 운영 페이지의 공통 푸터 원본
+    주요 기능: 서비스 링크와 데이터 출처·비공식 고지
+    관련 파일: collector/layout.py, status.html, about.html
+    수정 시 주의사항: 출처 ID와 페이지 깊이에 맞는 상대 경로를 확인합니다.
+  -->
+  <footer class="global-footer">
+    <div>
+      <a class="brand" href="index.html" aria-label="FC INSIGHT 홈"><span class="brand-mark">FC</span>INSIGHT</a>
+      <p>Data based on NEXON Open API</p>
+    </div>
+    <div class="footer-meta">
+      <nav aria-label="서비스 정보">
+        <a href="status.html">데이터 상태</a>
+        <a href="about.html">서비스 안내</a>
+        <a href="about.html#sources">데이터 출처</a>
+      </nav>
+      <p>FC INSIGHT는 팬이 만든 비공식 서비스입니다. NEXON 및 Electronic Arts와 관련이 없습니다.</p>
+    </div>
+  </footer>
+  <!-- /shared:footer -->
+</body>
+</html>

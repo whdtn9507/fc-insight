@@ -1,0 +1,56 @@
+# 파일명: build-deploy.yml
+# 역할: 정적 빌드와 Pages 워크플로
+# 주요 기능: 검증, 테스트, 아티팩트 업로드와 수동 게시
+# 관련 파일: requirements.txt, collector/build.py, tests/test_phase01.py
+# 수정 시 주의사항: 수동 게시 조건과 최소 권한, 시크릿 없는 실행을 유지합니다.
+
+name: build-deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified example site to GitHub Pages
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fc-insight-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m collector.validate
+      - run: python -m unittest discover -s tests -v
+      - run: python -m collector.build
+      - run: python -m collector.audit
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

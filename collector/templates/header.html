@@ -1,0 +1,30 @@
+  <!--
+    파일명: header.html
+    역할: 운영 페이지의 공통 헤더 원본
+    주요 기능: 본문 바로가기, GNB, 모바일 메뉴
+    관련 파일: collector/layout.py, config/pages.json, assets/js/site.js
+    수정 시 주의사항: 치환 변수와 메뉴 ID를 유지하고 레이아웃을 동기화합니다.
+  -->
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="global-header">
+    <div class="header-inner">
+      <a class="brand" href="${prefix}index.html" aria-label="FC INSIGHT 홈"><span class="brand-mark">FC</span>INSIGHT</a>
+      <nav class="desktop-nav" aria-label="주 메뉴">
+$desktop
+      </nav>
+      <div class="header-tools">
+        <button class="icon-button menu-button" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <dialog class="mobile-drawer" id="mobile-menu" aria-label="모바일 메뉴">
+    <div class="drawer-head">
+      <span class="brand"><span class="brand-mark">FC</span>INSIGHT</span>
+      <button type="button" class="icon-button" aria-label="메뉴 닫기" autofocus><span aria-hidden="true">×</span></button>
+    </div>
+    <nav aria-label="모바일 주 메뉴">
+$mobile
+    </nav>
+  </dialog>

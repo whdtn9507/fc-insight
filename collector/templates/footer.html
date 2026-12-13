@@ -1,0 +1,21 @@
+  <!--
+    파일명: footer.html
+    역할: 운영 페이지의 공통 푸터 원본
+    주요 기능: 서비스 링크와 데이터 출처·비공식 고지
+    관련 파일: collector/layout.py, status.html, about.html
+    수정 시 주의사항: 출처 ID와 페이지 깊이에 맞는 상대 경로를 확인합니다.
+  -->
+  <footer class="global-footer">
+    <div>
+      <a class="brand" href="${prefix}index.html" aria-label="FC INSIGHT 홈"><span class="brand-mark">FC</span>INSIGHT</a>
+      <p>Data based on NEXON Open API</p>
+    </div>
+    <div class="footer-meta">
+      <nav aria-label="서비스 정보">
+        <a href="${prefix}status.html">데이터 상태</a>
+        <a href="${prefix}about.html">서비스 안내</a>
+        <a href="${prefix}about.html#sources">데이터 출처</a>
+      </nav>
+      <p>FC INSIGHT는 팬이 만든 비공식 서비스입니다. NEXON 및 Electronic Arts와 관련이 없습니다.</p>
+    </div>
+  </footer>

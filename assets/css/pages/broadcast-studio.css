@@ -1,0 +1,26 @@
+/*
+ * 파일명: broadcast-studio.css
+ * 역할: 방송 편집 도구의 라이브러리·미리보기·설정 패널을 구성합니다.
+ * 주요 기능: 큐 조작, 재생·프레젠테이션 설정, 반응형 편집 공간
+ * 관련 파일: broadcast/index.html, broadcast/studio.js, broadcast-output.css
+ * 수정 시 주의사항: 편집과 송출 화면의 스타일을 구분합니다.
+ */
+.studio-workspace { display: grid; grid-template-columns: minmax(200px, .8fr) minmax(0, 1.65fr) minmax(190px, .7fr); gap: 16px; margin-top: 28px; align-items: start; }
+.studio-library, .studio-preview-section, .studio-settings { min-width: 0; padding: 16px; border: 1px solid var(--border); }
+.studio-muted { color: var(--text-secondary); font-size: 13px; margin-block: 6px; }
+.studio-library h3 { margin-top: 18px; }
+.broadcast-studio label { display: block; font-size: 14px; font-weight: 600; margin-top: 8px; }
+.broadcast-studio input, .broadcast-studio select {
+  width: 100%; min-height: 44px; padding: 8px; margin-block: 4px 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text);
+}
+.studio-settings button { width: 100%; margin-top: 8px; }
+.studio-queue { margin: 8px 0 0; padding: 0; list-style: none; }
+.studio-queue li { padding: 8px 0; border-top: 1px solid var(--border); }
+.studio-queue-title { width: 100%; text-align: left; justify-content: start; height: auto; min-height: 44px; padding: 7px; }
+.studio-queue-title[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.studio-queue-actions, .studio-transport { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.studio-queue-actions .button { min-width: 44px; padding: 0 8px; }
+.studio-preview { margin-top: 8px; }
+@media (max-width: 1000px) { .studio-workspace { grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr); } }
+@media (max-width: 620px) { .studio-workspace { grid-template-columns: minmax(0, 1fr); } }

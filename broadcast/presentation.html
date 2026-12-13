@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  파일명: presentation.html
+  역할: 독립 16:9 프레젠테이션 화면
+  주요 기능: 스냅샷과 슬라이드 키보드 조작
+  관련 파일: assets/js/broadcast/presentation.js, assets/css/pages/broadcast-output.css
+  수정 시 주의사항: 하위 상대 경로를 유지하고 독립 출력에는 공통 탐색을 넣지 않습니다.
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>프레젠테이션 | FC INSIGHT</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/reset.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages/broadcast-output.css">
+  <script defer src="../assets/vendor/jquery-3.7.1.min.js"></script>
+  <script defer src="../assets/js/content.js" data-content="../data/v1/site.json"></script>
+  <script defer src="../assets/js/event-status.js"></script>
+  <script defer src="../assets/js/catalog.js"></script>
+  <script defer src="../assets/js/match-stats.js"></script>
+  <script defer src="../assets/js/broadcast/content.js"></script>
+  <script defer src="../assets/js/broadcast/render.js"></script>
+  <script defer src="../assets/js/broadcast/state.js"></script>
+  <script defer src="../assets/js/broadcast/presentation.js"></script>
+</head>
+<body>
+  <main class="presentation-output" id="main" aria-label="방송 프레젠테이션">
+    <div class="broadcast-viewport presentation-viewport">
+      <article class="broadcast-canvas" id="presentation-slide"><p class="broadcast-empty">프레젠테이션을 불러오는 중입니다.</p></article>
+    </div>
+    <nav class="presentation-controls" id="presentation-controls" aria-label="슬라이드 조작">
+      <button class="button button-secondary" type="button" id="presentation-prev" disabled>이전</button>
+      <button class="button button-primary" type="button" id="presentation-play" disabled>자동 재생</button>
+      <button class="button button-secondary" type="button" id="presentation-next" disabled>다음</button>
+      <label for="presentation-interval">전환 시간 (초)</label>
+      <input id="presentation-interval" type="number" min="0" max="60" step="1" value="0" title="0 또는 5~60초">
+      <button class="button button-secondary" type="button" id="presentation-fullscreen">전체 화면</button>
+      <button class="button button-secondary" type="button" id="presentation-hide">제어 숨기기</button>
+      <span id="presentation-status" role="status"></span>
+    </nav>
+  </main>
+</body>
+</html>

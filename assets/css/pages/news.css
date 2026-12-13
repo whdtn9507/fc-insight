@@ -1,0 +1,64 @@
+/*
+ * 파일명: news.css
+ * 역할: 소식 목록·상세 및 이벤트 일정의 편집형 레이아웃
+ * 주요 기능: 탭, 검색 폼, 목록 구분선, 본문 및 상태 표시
+ * 관련 파일: notices.html, updates.html, notice.html, update.html, events.html
+ * 수정 시 주의사항: 공통 토큰을 재사용하고 320px에서 탐색과 일정 줄바꿈을 확인합니다.
+ */
+.news-tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); }
+.news-tabs a { display: inline-flex; align-items: center; min-height: 48px; color: var(--text-secondary); text-decoration: none; }
+.news-tabs a[aria-current] { color: var(--text); border-bottom: 2px solid var(--accent); }
+.news-controls { padding-top: 36px; }
+.news-filters { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 16px; }
+.news-filters label { display: block; margin-bottom: 6px; font-size: 14px; }
+.news-filters > div:first-child { flex: 1 1 250px; max-width: 480px; }
+.news-filters input, .news-filters select {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.news-result { margin-block: 16px 12px; color: var(--text-secondary); font-size: 14px; }
+.news-editorial { border-top: 2px solid var(--text); }
+.news-editorial:empty { border: 0; }
+.news-entry, .event-schedule-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  padding: 24px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.news-sequence { color: var(--accent); font: 13px ui-monospace, monospace; padding-top: 8px; }
+.news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.news-meta time, .news-entry p, .event-schedule-row p { color: var(--text-secondary); font-size: 14px; }
+.news-entry h3 a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.news-entry h3 a:hover { color: var(--accent); }
+#news-more { display: flex; margin: 24px auto 0; }
+#news-fallback { margin-top: 24px; }
+.news-dates, .events-summary dl { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; }
+.news-dates dt, .events-summary dt { font-size: 13px; color: var(--text-secondary); }
+.news-detail h1 { margin-top: 16px; }
+.news-detail section { padding: 24px 0; border-bottom: 1px solid var(--border); }
+.news-detail section > p { margin-top: 8px; }
+.news-detail ol { display: grid; gap: 12px; margin-top: 12px; padding-left: 24px; }
+.news-detail ol p { color: var(--text-secondary); }
+.news-detail footer { margin-top: 24px; }
+.events-summary { border-bottom: 1px solid var(--border); }
+.events-summary dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: 24px; }
+.events-summary dd { color: var(--accent); font-size: 24px; font-weight: 700; }
+.event-schedule-row { grid-template-columns: 70px minmax(0, 1fr); }
+.event-schedule-row h3 { margin-block: 6px; }
+.event-schedule-row .event-period { margin-bottom: 4px; }
+.schedule-status { color: var(--text-secondary); font-size: 13px; }
+.schedule-status.active { color: var(--accent); }
+.schedule-status.upcoming { color: var(--official); }
+.schedule-status.ending { color: var(--estimate); }
+.source-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+.source-checked { color: var(--text-secondary); font-size: 13px; }
+@media (max-width: 600px) {
+  .news-entry { grid-template-columns: 24px minmax(0, 1fr); gap: 8px; }
+  .event-schedule-row { grid-template-columns: 54px minmax(0, 1fr); gap: 8px; }
+}

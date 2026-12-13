@@ -1,0 +1,67 @@
+/*
+ * 파일명: broadcast-output.css
+ * 역할: 16:9 웹 브리핑 프레젠테이션과 미리보기를 구성합니다.
+ * 주요 기능: 1920 기준 타이포그래피, 항목별 템플릿과 전체 화면 배치
+ * 관련 파일: presentation.html, broadcast/index.html, broadcast/render.js
+ * 수정 시 주의사항: 방송 화면과 일반 사이트 스타일을 분리하고 긴 문장을 프레임 안에 둡니다.
+ */
+.broadcast-viewport { width: 100%; aspect-ratio: 16 / 9; container-type: inline-size; }
+.broadcast-canvas {
+  height: 100%;
+  padding: 2.8cqw 4cqw 2.25cqw;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 1.15cqw;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 1.46cqw;
+  line-height: 1.28;
+}
+.broadcast-masthead, .broadcast-credit { display: flex; justify-content: space-between; align-items: center; gap: 1.5cqw; }
+.broadcast-masthead { padding-bottom: .8cqw; border-bottom: 1px solid var(--border); }
+.broadcast-masthead strong { color: var(--accent); letter-spacing: .08em; }
+.broadcast-credit { padding-top: .75cqw; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 1.15cqw; }
+.broadcast-slide-main { min-width: 0; align-self: start; }
+.broadcast-category { color: var(--accent); font-size: 1.4cqw; font-weight: 700; }
+.broadcast-slide-title {
+  margin: .6cqw 0;
+  color: var(--text);
+  font-size: 3.333333cqw;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.broadcast-subtitle { color: var(--text-secondary); white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.broadcast-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.05cqw 1.5cqw; margin: 1.4cqw 0 0; padding: 0; list-style: none; }
+.broadcast-point { padding: .85cqw 1cqw; min-width: 0; border: 1px solid var(--border); border-left: .2cqw solid var(--accent); background: var(--surface); }
+.broadcast-point-head { display: flex; align-items: center; gap: .65cqw; margin-bottom: .35cqw; }
+.broadcast-point-head strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.broadcast-point .info-label { font-size: 1.05cqw; min-height: 0; padding: .12cqw .47cqw; line-height: 1.2; flex: none; }
+.broadcast-point .label-symbol { width: auto; height: auto; }
+.broadcast-point p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.broadcast-comparison { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.2cqw; align-items: center; }
+.broadcast-comparison > span { color: var(--accent); }
+.broadcast-canvas[data-kind="patch"] .broadcast-point:nth-child(1),
+.broadcast-canvas[data-kind="patch"] .broadcast-point:nth-child(2) { grid-column: 1 / -1; }
+.broadcast-canvas[data-kind="patch"] .broadcast-point p { -webkit-line-clamp: 2; }
+.broadcast-canvas[data-kind="record"] .broadcast-point-copy { font-weight: 700; }
+.broadcast-canvas[data-kind="event"] .broadcast-subtitle { color: var(--estimate); font-size: 1.65cqw; }
+.broadcast-canvas[data-kind="opening"] .broadcast-slide-main,
+.broadcast-canvas[data-kind="closing"] .broadcast-slide-main { align-self: center; }
+.broadcast-canvas[data-kind="opening"] .broadcast-slide-title,
+.broadcast-canvas[data-kind="closing"] .broadcast-slide-title { margin-top: 1cqw; }
+.broadcast-empty { grid-row: 2; align-self: center; justify-self: center; color: var(--text-secondary); }
+.presentation-output { min-height: 100dvh; display: grid; place-items: center; background: #080b10; }
+.presentation-viewport { width: min(100vw, 100dvh * 16 / 9); }
+.presentation-controls { position: fixed; inset: auto 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 8px; background: var(--bg); border-top: 1px solid var(--border); }
+.presentation-controls span { color: var(--text-secondary); font-size: 12px; }
+.presentation-controls label { font-size: 13px; }
+.presentation-controls input {
+  width: 72px; min-height: 44px; padding: 6px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); background: var(--surface); color: var(--text);
+}

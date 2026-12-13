@@ -1,0 +1,7 @@
+# 파일명: requirements.txt
+# 역할: Python 빌드 의존성 목록
+# 주요 기능: JSON Schema 검증기 버전 지정
+# 관련 파일: collector/validate.py, README.md, .github/workflows/build-deploy.yml
+# 수정 시 주의사항: 버전을 바꾼 뒤 검증과 빌드를 함께 실행합니다.
+
+jsonschema==4.23.0

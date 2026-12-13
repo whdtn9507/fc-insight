@@ -1,0 +1,72 @@
+{
+  "navigation": [
+    [
+      "대시보드",
+      "index.html"
+    ],
+    [
+      "소식",
+      "notices.html"
+    ],
+    [
+      "패치",
+      "patches.html"
+    ],
+    [
+      "이벤트",
+      "events.html"
+    ],
+    [
+      "선수",
+      "players.html"
+    ],
+    [
+      "구단주",
+      "owners.html"
+    ],
+    [
+      "방송",
+      "broadcast/index.html"
+    ]
+  ],
+  "groups": {
+    "index.html": [
+      "index.html"
+    ],
+    "notices.html": [
+      "notices.html",
+      "notice.html",
+      "updates.html",
+      "update.html"
+    ],
+    "patches.html": [
+      "patches.html",
+      "patch.html"
+    ],
+    "events.html": [
+      "events.html"
+    ],
+    "players.html": [
+      "players.html",
+      "player.html",
+      "classes.html",
+      "class.html"
+    ],
+    "owners.html": [
+      "owners.html",
+      "owner.html",
+      "match.html"
+    ],
+    "broadcast/index.html": [
+      "broadcast/index.html"
+    ]
+  },
+  "utility": [
+    "status.html",
+    "about.html",
+    "404.html"
+  ],
+  "standalone": [
+    "broadcast/presentation.html"
+  ]
+}

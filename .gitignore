@@ -151,6 +151,10 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
+/fc-insight-backend/
+/.release-dist/
 .envrc
 .venv
 env/
@@ -221,3 +225,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Existing workstation-only reference and held files
+/docs/figma-reference/
+/broadcast/overlay.html
+/assets/js/broadcast/overlay.js
+/assets/js/broadcast/overlay-config.js
+/assets/css/pages/broadcast-overlay.css
+/CODEX_START_PROMPT.md

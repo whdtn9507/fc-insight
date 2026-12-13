@@ -1,0 +1,185 @@
+<!doctype html>
+<!--
+  파일명: patch.html
+  역할: 패치 상세 화면
+  주요 기능: 변경 전후 비교, 리비전 이력, 분류, 출처 펼침
+  관련 파일: assets/js/pages/patch.js, assets/css/pages/patch.css, patches.html
+  수정 시 주의사항: 변경 항목 템플릿의 영역과 data-field 이름을 스크립트에 맞춥니다.
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>패치 상세 | FC INSIGHT</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/patch.css">
+  <script defer src="assets/vendor/jquery-3.7.1.min.js"></script>
+  <script defer src="assets/js/content.js" data-content="data/v1/site.json"></script>
+  <script defer src="assets/js/pages/patch.js"></script>
+  <script defer src="assets/js/site.js"></script>
+</head>
+<body>
+  <!-- shared:header -->
+  <!--
+    파일명: header.html
+    역할: 운영 페이지의 공통 헤더 원본
+    주요 기능: 본문 바로가기, GNB, 모바일 메뉴
+    관련 파일: collector/layout.py, config/pages.json, assets/js/site.js
+    수정 시 주의사항: 치환 변수와 메뉴 ID를 유지하고 레이아웃을 동기화합니다.
+  -->
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="global-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="FC INSIGHT 홈"><span class="brand-mark">FC</span>INSIGHT</a>
+      <nav class="desktop-nav" aria-label="주 메뉴">
+        <a href="index.html">대시보드</a>
+        <a href="notices.html">소식</a>
+        <a href="patches.html" aria-current="location">패치</a>
+        <a href="events.html">이벤트</a>
+        <a href="players.html">선수</a>
+        <a href="owners.html">구단주</a>
+        <a href="broadcast/index.html">방송</a>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-button menu-button" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <dialog class="mobile-drawer" id="mobile-menu" aria-label="모바일 메뉴">
+    <div class="drawer-head">
+      <span class="brand"><span class="brand-mark">FC</span>INSIGHT</span>
+      <button type="button" class="icon-button" aria-label="메뉴 닫기" autofocus><span aria-hidden="true">×</span></button>
+    </div>
+    <nav aria-label="모바일 주 메뉴">
+        <a href="index.html"><span aria-hidden="true">01</span>대시보드<span aria-hidden="true">→</span></a>
+        <a href="notices.html"><span aria-hidden="true">02</span>소식<span aria-hidden="true">→</span></a>
+        <a href="patches.html" aria-current="location"><span aria-hidden="true">03</span>패치<span aria-hidden="true">→</span></a>
+        <a href="events.html"><span aria-hidden="true">04</span>이벤트<span aria-hidden="true">→</span></a>
+        <a href="players.html"><span aria-hidden="true">05</span>선수<span aria-hidden="true">→</span></a>
+        <a href="owners.html"><span aria-hidden="true">06</span>구단주<span aria-hidden="true">→</span></a>
+        <a href="broadcast/index.html"><span aria-hidden="true">07</span>방송<span aria-hidden="true">→</span></a>
+    </nav>
+  </dialog>
+  <!-- /shared:header -->
+  <main class="news-center patch-page" id="main" tabindex="-1">
+    <nav class="news-breadcrumb" aria-label="현재 위치">
+      <a href="index.html">대시보드</a><span aria-hidden="true">/</span>
+      <a href="patches.html">패치 분석</a><span aria-hidden="true">/</span>
+      <span id="patch-crumb" aria-current="page">패치 상세</span>
+    </nav>
+    <h1 id="fallback-title">패치 상세</h1>
+    <div class="status-state load-state" role="status" tabindex="-1">◌ 데이터를 불러오는 중입니다.</div>
+    <noscript>패치 비교를 확인하려면 JavaScript를 활성화해 주세요.</noscript>
+    <div id="patch-content" hidden>
+      <header class="patch-detail-head">
+        <div class="mock-data-line">
+          <span class="info-label label-unknown"><span class="label-symbol" aria-hidden="true">●</span>미확인</span>
+          <span id="patch-revision"></span>
+        </div>
+        <h1 id="patch-title"></h1>
+        <dl class="patch-facts patch-facts-inline">
+          <div><dt>적용일</dt><dd id="patch-date"></dd></div>
+          <div><dt>마지막 확인 예시</dt><dd id="patch-checked"></dd></div>
+          <div><dt>변경 항목</dt><dd id="patch-count"></dd></div>
+        </dl>
+        <p id="patch-summary"></p>
+        <div class="patch-actions">
+          <details class="source-example">
+            <summary class="button button-secondary">공식 원문 형식 보기</summary>
+            <code id="patch-source-url"></code>
+          </details>
+          <a class="button button-text" href="patches.html">목록으로 돌아가기</a>
+        </div>
+      </header>
+      <section class="revision-history" aria-labelledby="revision-title">
+        <h2 id="revision-title">리비전 히스토리</h2>
+        <ol id="revision-list"></ol>
+      </section>
+      <section class="patch-changes" aria-labelledby="changes-title">
+        <nav class="change-nav" aria-labelledby="changes-title">
+          <h2 id="changes-title">변경 항목</h2>
+          <ol id="change-nav-list"></ol>
+        </nav>
+        <div class="change-column">
+          <div class="filter-tabs" role="group" aria-label="변경 항목 분류">
+            <button type="button" data-category="" aria-pressed="true">전체</button>
+            <button type="button" data-category="게임 플레이" aria-pressed="false">게임 플레이</button>
+            <button type="button" data-category="선수" aria-pressed="false">선수</button>
+            <button type="button" data-category="시스템" aria-pressed="false">시스템</button>
+          </div>
+          <div class="result-line" role="status"><p id="change-count"></p></div>
+          <div class="status-state" id="changes-state" hidden></div>
+          <div id="change-list"></div>
+        </div>
+      </section>
+    </div>
+    <template id="change-template">
+      <article class="change-item" tabindex="-1">
+        <header class="change-head">
+          <span class="change-number" aria-hidden="true"></span>
+          <div><span class="category-tag tag-update"></span><h3></h3></div>
+        </header>
+        <section class="change-area">
+          <h4 class="area-label"><span aria-hidden="true">1</span><strong>공식 발표</strong></h4>
+          <p data-field="statement"></p>
+          <small>발표 문장 형식을 보여주는 예시입니다.</small>
+        </section>
+        <div class="compare-pair">
+          <section class="change-area compare-before">
+            <h4 class="area-label"><span aria-hidden="true">2</span><strong>변경 전</strong></h4>
+            <p data-field="before"></p>
+          </section>
+          <div class="compare-arrow" aria-hidden="true">→</div>
+          <section class="change-area compare-after">
+            <h4 class="area-label"><span aria-hidden="true">3</span><strong>변경 후</strong></h4>
+            <p data-field="after"></p>
+            <p class="delta" data-field="delta"></p>
+          </section>
+        </div>
+        <section class="change-area">
+          <h4 class="area-label"><span aria-hidden="true">4</span><strong>예상 영향</strong></h4>
+          <p data-field="impact"></p>
+        </section>
+        <section class="change-area machaw-review">
+          <h4 class="area-label"><span aria-hidden="true">5</span><strong>직접 플레이 후기</strong></h4>
+          <p class="review-eyebrow">MACHAW REVIEW</p>
+          <p data-field="review"></p>
+          <ul class="review-meta" hidden></ul>
+        </section>
+        <section class="change-area">
+          <h4 class="area-label"><span aria-hidden="true">6</span><strong>공식 출처</strong></h4>
+          <ul class="source-list"></ul>
+        </section>
+      </article>
+    </template>
+  </main>
+  <!-- shared:footer -->
+  <!--
+    파일명: footer.html
+    역할: 운영 페이지의 공통 푸터 원본
+    주요 기능: 서비스 링크와 데이터 출처·비공식 고지
+    관련 파일: collector/layout.py, status.html, about.html
+    수정 시 주의사항: 출처 ID와 페이지 깊이에 맞는 상대 경로를 확인합니다.
+  -->
+  <footer class="global-footer">
+    <div>
+      <a class="brand" href="index.html" aria-label="FC INSIGHT 홈"><span class="brand-mark">FC</span>INSIGHT</a>
+      <p>Data based on NEXON Open API</p>
+    </div>
+    <div class="footer-meta">
+      <nav aria-label="서비스 정보">
+        <a href="status.html">데이터 상태</a>
+        <a href="about.html">서비스 안내</a>
+        <a href="about.html#sources">데이터 출처</a>
+      </nav>
+      <p>FC INSIGHT는 팬이 만든 비공식 서비스입니다. NEXON 및 Electronic Arts와 관련이 없습니다.</p>
+    </div>
+  </footer>
+  <!-- /shared:footer -->
+</body>
+</html>

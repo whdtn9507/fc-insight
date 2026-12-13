@@ -1,0 +1,13 @@
+/*
+ * 파일명: reset.css
+ * 역할: 브라우저 기본 스타일 정규화
+ * 주요 기능: 박스 모델, 여백, 폼 글꼴 및 hidden 처리
+ * 관련 파일: assets/css/base.css, 모든 운영 HTML
+ * 수정 시 주의사항: 숨김 상태가 페이지별 스타일로 다시 표시되지 않도록 합니다.
+ */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, dl, dd, ol, ul { margin: 0; }
+button, input, select { font: inherit; }
+button { color: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }

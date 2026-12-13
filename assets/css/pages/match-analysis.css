@@ -1,0 +1,86 @@
+/*
+ * 파일명: match-analysis.css
+ * 역할: 구단주 검색, 전적 요약, 경기 상세의 편집형 레이아웃
+ * 주요 기능: 승무패 차트, 표본 지표, 경기 목록, 상대 비교
+ * 관련 파일: owners.html, owner.html, match.html, match-view.js
+ * 수정 시 주의사항: 수치와 결과는 글자로도 표시하고 좁은 화면의 표를 확인합니다.
+ */
+.analysis-muted, .comparison-note { color: var(--text-secondary); font-size: 13px; }
+.analysis-link { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.analysis-link:hover { color: var(--accent); }
+.owner-search { align-items: end; }
+.owner-search button { min-height: 48px; }
+.owner-list-row, .analysis-history-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.owner-profile .mock-data-line, .match-detail-head .mock-data-line { margin: 0 0 14px; }
+#owner-fallback, #match-fallback { margin-top: 24px; }
+.analysis-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 24px; margin-top: 20px; }
+.analysis-facts dt, .analysis-metric dt { color: var(--text-secondary); font-size: 13px; }
+.analysis-facts dd, .analysis-metric dd { margin: 0; }
+.record-filters > div:first-child { flex: 0 1 auto; }
+.record-summary {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 18px;
+  padding: 20px;
+  border: 1px solid var(--border);
+}
+.record-donut {
+  display: grid;
+  place-items: center;
+  width: min(100%, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.record-donut.has-results { background: conic-gradient(var(--accent) 0 var(--win-stop), var(--unknown) var(--win-stop) var(--draw-stop), var(--error) var(--draw-stop) 100%); }
+.record-donut::after { width: 74%; aspect-ratio: 1; background: var(--bg); border-radius: 50%; content: ""; }
+.record-outcomes, .record-performance { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.record-performance { margin-top: 14px; }
+.analysis-metric { min-width: 0; }
+.record-performance .analysis-metric { padding: 14px 10px; border-top: 1px solid var(--border); }
+.analysis-metric dd strong { display: block; margin-top: 4px; font-size: clamp(16px, 3vw, 25px); font-variant-numeric: tabular-nums; }
+.analysis-metric dd small { display: block; color: var(--text-secondary); }
+.record-form { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 8px 14px; }
+.record-form:empty { display: none; }
+.analysis-result {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 30px;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.analysis-result.result-win { color: var(--accent); }
+.analysis-result.result-loss { color: var(--error); }
+.analysis-history-row { grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr) minmax(100px, 1fr); }
+.analysis-history-row > time { font-size: 13px; color: var(--text-secondary); }
+.analysis-history-row h3 { font-size: 16px; }
+.match-score { margin-top: 4px; font-size: clamp(28px, 6vw, 46px); font-weight: 750; font-variant-numeric: tabular-nums; }
+.match-score-labels { display: flex; gap: 20px; color: var(--text-secondary); font-size: 13px; }
+.analysis-comparison { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 14px; text-align: left; }
+.analysis-comparison th, .analysis-comparison td { padding: 12px 8px; border-bottom: 1px solid var(--border); }
+.analysis-comparison thead th { color: var(--text-secondary); font-size: 13px; }
+.analysis-comparison th:first-child { width: 44%; }
+.analysis-bar { display: block; height: 4px; margin-top: 5px; background: linear-gradient(to right, var(--accent) 0 var(--owner-share), var(--official) var(--owner-share) 100%); }
+.comparison-note, .analysis-return { margin-top: 12px; }
+@media (max-width: 900px) {
+  .record-outcomes, .record-performance { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .owner-list-row, .analysis-history-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .analysis-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .record-summary { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .record-donut { width: 96px; }
+  .record-outcomes, .record-performance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
